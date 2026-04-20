@@ -1,0 +1,115 @@
+system:
+  name: C-UAS SENTINEL
+  version: 2.0.0
+  fps_target: 30
+  auto_start: true
+  fault_tolerance: true
+  log_dir: logs
+  log_level: INFO
+rf:
+  device: HTOOL-SA-6G
+  serial_port: /dev/ttyUSB0
+  baud_rate: 115200
+  force_simulation: false
+  simulation_silent: true
+  scan_bands:
+  - name: DRONE_2.4GHz
+    freq_start_mhz: 2400
+    freq_stop_mhz: 2483
+    threshold_dbm: -75
+  - name: DRONE_5.8GHz
+    freq_start_mhz: 5725
+    freq_stop_mhz: 5850
+    threshold_dbm: -72
+  scan_interval_ms: 200
+  detection_confirm_count: 5
+  jamming:
+    enabled: true
+    power_dbm: 20
+    duty_cycle: 0.8
+    auto_jam_on_detect: true
+    jam_duration_sec: 10
+camera:
+  ip: "192.168.1.XX"
+  port: 80
+  username: admin
+  password: "YOUR_PASSWORD_HERE"
+  channel: 102
+  stream_url: rtsp://admin:es6543456@192.168.1.64:554/Streaming/Channels/102
+  main_stream_url: rtsp://admin:es6543456@192.168.1.64:554/Streaming/Channels/101
+  fps: 30
+  resolution: 640x480
+  zoom_optical_max: 25
+  zoom_default: 1
+  darkfighter: true
+  ir_auto: true
+  frame_skip: "192.168.1.XX"
+  jpeg_quality: 70
+  buffer_size: 2
+  use_yolo: true
+  model_path: models/yolov8n.pt
+  ptz:
+    protocol: ISAPI
+    pan_speed: 60
+    tilt_speed: 60
+    zoom_speed: 50
+    patrol_enabled: true
+    patrol_interval_sec: 30
+    patrol_pan_step: 45
+  tracking:
+    algorithm: CSRT
+    confidence_threshold: 0.28
+    lost_timeout_sec: 8
+    reacquire_attempts: 3
+    autonomous_on_rf_loss: true
+  yolo_imgsz: 640
+motors:
+  enabled: true
+  controller: GPIO
+  pan_gpio_pins:
+  - 17
+  - 18
+  - 27
+  - 22
+  tilt_gpio_pins:
+  - 23
+  - 24
+  - 25
+  - 8
+  pan_step_angle: 1.8
+  tilt_step_angle: 1.8
+  pan_range_deg: 360
+  tilt_range_deg: 90
+  home_position:
+    pan: 0
+    tilt: 0
+  speed_rpm: 60
+  auto_sweep_on_idle: true
+telegram:
+  enabled: true
+  bot_token: 8247659793:AAFWZoYg9MPrOO-_L99U9XXbh9GLA7mKDvs
+  allowed_users:
+  - 5022244123
+  - 1124839220
+  alert_on_detection: true
+  send_snapshot_on_detect: true
+  alert_cooldown_sec: 15
+  use_inline_keyboard: true
+  vitals_on_detection: true
+dashboard:
+  host: 0.0.0.0
+  port: 5000
+  pi_ip: "192.168.1.XX"
+  secret_key: c_uas_sentinel_2026_prod
+  fps_display: 30
+  dark_theme: true
+  military_ui: true
+health:
+  check_interval_sec: 5
+  cpu_warn_threshold: 80
+  ram_warn_threshold: 85
+  temp_warn_celsius: 70
+  temp_critical_celsius: 85
+  disk_warn_percent: 85
+  watchdog_enabled: true
+  watchdog_timeout_sec: 30

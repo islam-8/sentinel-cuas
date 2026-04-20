@@ -1,0 +1,40 @@
+[Unit]
+Description=C-UAS Sentinel — Counter-UAS Detection & Neutralization System
+Documentation=https://github.com/islam-8/c-uas-sentinel
+After=network.target network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=pi
+Group=pi
+WorkingDirectory=/home/pi/c_uas
+
+# Environment — SET YOUR TELEGRAM TOKEN HERE
+Environment="8247659793:AAFWZoYg9MPrOO-_L99U9XXbh9GLA7mKDvs"
+Environment="PATH=/home/pi/c_uas/venv/bin:/usr/local/bin:/usr/bin:/bin"
+
+ExecStart=/home/pi/c_uas/venv/bin/python3 /home/pi/c_uas/main.py
+
+# Fault tolerance: restart on any failure
+Restart=always
+RestartSec=5
+StartLimitInterval=60
+StartLimitBurst=5
+
+# Logging
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=c_uas
+
+# Permissions
+PrivateTmp=false
+NoNewPrivileges=false
+
+# Graceful stop
+KillMode=process
+TimeoutStopSec=15
+KillSignal=SIGTERM
+
+[Install]
+WantedBy=multi-user.target

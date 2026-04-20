@@ -1,0 +1,15 @@
+# Python
+__pycache__/
+*.py[cod]
+*.class
+venv/
+.env
+
+# Logs and Data
+logs/*.log
+logs/*.csv
+logs/*.jsonl
+recordings/
+
+# Hardware specific
+.DS_Store
